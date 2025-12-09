@@ -1,0 +1,323 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100" x-data="{ sidebarOpen: false, sidebarCollapsed: false, filterOpen: false }">
+  <!-- Sidebar -->
+  <div class="fixed inset-y-0 left-0 z-50 sidebar-transition" 
+       :class="sidebarCollapsed ? 'sidebar-collapsed' : 'sidebar-expanded'"
+       class="bg-white/90 backdrop-blur-sm shadow-xl border-r border-white/20">
+    
+    <!-- Sidebar Header -->
+    <div class="flex items-center justify-between h-16 px-4 border-b border-gray-200">
+      <div class="flex items-center space-x-3" x-show="!sidebarCollapsed">
+        <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center">
+          <i class="fas fa-shield-alt text-white"></i>
+        </div>
+        <h1 class="text-xl font-bold text-gray-800">AvtoHimoya Admin</h1>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button @click="sidebarCollapsed = !sidebarCollapsed" 
+                class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+          <i class="fas fa-bars text-gray-600"></i>
+        </button>
+        <button @click="sidebarOpen = false" 
+                class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 md:hidden">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="mt-4 px-2">
+      <a href="/admin/dashboard" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-100 mb-2 transition-colors duration-200">
+        <i class="fas fa-tachometer-alt w-5"></i>
+        <span x-show="!sidebarCollapsed">Dashboard</span>
+      </a>
+      
+      <a href="/admin/applications" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-primary-100 text-primary-700 mb-2 transition-colors duration-200">
+        <i class="fas fa-file-alt w-5"></i>
+        <span x-show="!sidebarCollapsed">Arizalar boshqaruvi</span>
+      </a>
+      
+      <a href="/admin/settings" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-100 mb-2 transition-colors duration-200">
+        <i class="fas fa-cog w-5"></i>
+        <span x-show="!sidebarCollapsed">Sozlamalar</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
+      <a href="/admin/logout" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 transition-colors duration-200">
+        <i class="fas fa-sign-out-alt w-5"></i>
+        <span x-show="!sidebarCollapsed">Chiqish</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div x-show="sidebarOpen" 
+       @click="sidebarOpen = false"
+       class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+       x-transition:enter="transition-opacity ease-linear duration-300"
+       x-transition:enter-start="opacity-0"
+       x-transition:enter-end="opacity-100"
+       x-transition:leave="transition-opacity ease-linear duration-300"
+       x-transition:leave-start="opacity-100"
+       x-transition:leave-end="opacity-0"></div>
+
+  <!-- Main Content -->
+  <div class="sidebar-transition" 
+       :class="sidebarCollapsed ? 'content-shift' : 'content-full'"
+       class="md:ml-0 content-mobile">
+    
+    <!-- Top Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm shadow-lg border-b border-white/20">
+      <div class="px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <button @click="sidebarOpen = true" 
+                    class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 md:hidden">
+              <i class="fas fa-bars text-gray-600"></i>
+            </button>
+            <h2 class="text-xl font-bold text-gray-800 ml-4">Arizalar boshqaruvi</h2>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button @click="filterOpen = !filterOpen" 
+                    class="flex items-center space-x-2 px-4 py-2 bg-primary-100 text-primary-700 rounded-lg hover:bg-primary-200 transition-colors duration-200">
+              <i class="fas fa-filter"></i>
+              <span class="hidden sm:inline">Filter</span>
+            </button>
+            <div class="hidden md:flex items-center space-x-2 text-sm text-gray-600">
+              <i class="fas fa-user-circle"></i>
+              <span>Admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Filter Panel -->
+    <div x-show="filterOpen" 
+         x-transition:enter="transition-all ease-out duration-300"
+         x-transition:enter-start="opacity-0 transform -translate-y-4"
+         x-transition:enter-end="opacity-100 transform translate-y-0"
+         x-transition:leave="transition-all ease-in duration-200"
+         x-transition:leave-start="opacity-100 transform translate-y-0"
+         x-transition:leave-end="opacity-0 transform -translate-y-4"
+         class="bg-white/80 backdrop-blur-sm border-b border-white/20 p-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Status</label>
+            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+              <option value="">Barcha statuslar</option>
+              <option value="yangi">Yangi</option>
+              <option value="tekshirilmoqda">Tekshirilmoqda</option>
+              <option value="tasdiqlangan">Tasdiqlangan</option>
+              <option value="rad_etilgan">Rad etilgan</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Viloyat</label>
+            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+              <option value="">Barcha viloyatlar</option>
+              <option value="Toshkent shahri">Toshkent shahri</option>
+              <option value="Toshkent viloyati">Toshkent viloyati</option>
+              <option value="Andijon">Andijon</option>
+              <option value="Buxoro">Buxoro</option>
+              <option value="Farg'ona">Farg'ona</option>
+              <option value="Jizzax">Jizzax</option>
+              <option value="Xorazm">Xorazm</option>
+              <option value="Namangan">Namangan</option>
+              <option value="Navoiy">Navoiy</option>
+              <option value="Qashqadaryo">Qashqadaryo</option>
+              <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+              <option value="Samarqand">Samarqand</option>
+              <option value="Sirdaryo">Sirdaryo</option>
+              <option value="Surxondaryo">Surxondaryo</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Sana</label>
+            <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+          </div>
+          
+          <div class="flex items-end space-x-2">
+            <button class="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+              <i class="fas fa-search mr-2"></i>
+              Qidirish
+            </button>
+            <button @click="filterOpen = false" class="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors duration-200">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="p-4 sm:p-6 lg:p-8">
+      <!-- Applications Table -->
+      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold text-gray-800">Barcha arizalar</h3>
+            <div class="flex items-center space-x-2">
+              <span class="text-sm text-gray-600">Jami: {{applications.length}} ta</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ariza</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefon</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Viloyat</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Avtomobil</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Narx</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sana</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amallar</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              {{#each applications}}
+              <tr class="hover:bg-gray-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-file-alt text-primary-600 text-sm"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-medium text-gray-900">#{{this.applicationNumber}}</div>
+                      <div class="text-sm text-gray-500">{{this.language}}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{this.phoneNumber}}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{this.region}}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{this.carType}}</div>
+                  <div class="text-sm text-gray-500">{{this.insuranceType}}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm font-semibold text-gray-900">{{this.price}} so'm</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <select 
+                    class="status-select inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border-0 focus:ring-2 focus:ring-primary-500 transition-all duration-200
+                      {{#if (eq this.status 'yangi')}}bg-yellow-100 text-yellow-800{{/if}}
+                      {{#if (eq this.status 'tekshirilmoqda')}}bg-blue-100 text-blue-800{{/if}}
+                      {{#if (eq this.status 'tasdiqlangan')}}bg-green-100 text-green-800{{/if}}
+                      {{#if (eq this.status 'rad_etilgan')}}bg-red-100 text-red-800{{/if}}
+                    " 
+                    data-application-id="{{this._id}}"
+                    onchange="updateStatus('{{this._id}}', this.value)"
+                  >
+                    <option value="yangi" {{#if (eq this.status 'yangi')}}selected{{/if}}>Yangi</option>
+                    <option value="tekshirilmoqda" {{#if (eq this.status 'tekshirilmoqda')}}selected{{/if}}>Tekshirilmoqda</option>
+                    <option value="tasdiqlangan" {{#if (eq this.status 'tasdiqlangan')}}selected{{/if}}>Tasdiqlangan</option>
+                    <option value="rad_etilgan" {{#if (eq this.status 'rad_etilgan')}}selected{{/if}}>Rad etilgan</option>
+                  </select>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {{formatDate this.createdAt}}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center space-x-2">
+                    <a href="/admin/application/{{this._id}}" 
+                       class="text-primary-600 hover:text-primary-900 transition-colors duration-200">
+                      <i class="fas fa-eye"></i>
+                    </a>
+                    <button onclick="sendDocument('{{this._id}}')" 
+                            class="text-green-600 hover:text-green-900 transition-colors duration-200"
+                            title="Hujjat yuborish">
+                      <i class="fas fa-paper-plane"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Handlebars helper registration
+  if (typeof Handlebars !== 'undefined') {
+    Handlebars.registerHelper('eq', function(a, b) {
+      return a === b;
+    });
+  }
+
+  // Status update function
+  async function updateStatus(applicationId, status) {
+    try {
+      const response = await fetch(`/admin/application/${applicationId}/status`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ status })
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        showNotification('Status muvaffaqiyatli yangilandi', 'success');
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
+      } else {
+        showNotification(result.error || 'Xatolik yuz berdi', 'error');
+      }
+    } catch (error) {
+      console.error(error);
+      showNotification('Xatolik yuz berdi', 'error');
+    }
+  }
+
+  // Send document function
+  function sendDocument(applicationId) {
+    // Redirect to application detail page where document can be sent
+    window.location.href = `/admin/application/${applicationId}`;
+  }
+
+  // Notification function
+  function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-lg transition-all duration-300 ${
+      type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+    }`;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      notification.style.opacity = '0';
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 300);
+    }, 3000);
+  }
+</script>
+
+
+

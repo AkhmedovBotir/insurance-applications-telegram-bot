@@ -1,0 +1,352 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100" x-data="{ sidebarOpen: false, sidebarCollapsed: false }">
+  <!-- Sidebar -->
+  <div class="fixed inset-y-0 left-0 z-50 sidebar-transition" 
+       :class="sidebarCollapsed ? 'sidebar-collapsed' : 'sidebar-expanded'"
+       class="bg-white/90 backdrop-blur-sm shadow-xl border-r border-white/20">
+    
+    <!-- Sidebar Header -->
+    <div class="flex items-center justify-between h-16 px-4 border-b border-gray-200">
+      <div class="flex items-center space-x-3" x-show="!sidebarCollapsed">
+        <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center">
+          <i class="fas fa-shield-alt text-white"></i>
+        </div>
+        <h1 class="text-xl font-bold text-gray-800">AvtoHimoya Admin</h1>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button @click="sidebarCollapsed = !sidebarCollapsed" 
+                class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+          <i class="fas fa-bars text-gray-600"></i>
+        </button>
+        <button @click="sidebarOpen = false" 
+                class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 md:hidden">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="mt-4 px-2">
+      <a href="/admin/dashboard" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-primary-100 text-primary-700 mb-2 transition-colors duration-200">
+        <i class="fas fa-tachometer-alt w-5"></i>
+        <span x-show="!sidebarCollapsed">Dashboard</span>
+      </a>
+      
+      <a href="/admin/applications" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-100 mb-2 transition-colors duration-200">
+        <i class="fas fa-file-alt w-5"></i>
+        <span x-show="!sidebarCollapsed">Arizalar boshqaruvi</span>
+      </a>
+      
+      <a href="/admin/settings" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-100 mb-2 transition-colors duration-200">
+        <i class="fas fa-cog w-5"></i>
+        <span x-show="!sidebarCollapsed">Sozlamalar</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
+      <a href="/admin/logout" 
+         class="flex items-center space-x-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 transition-colors duration-200">
+        <i class="fas fa-sign-out-alt w-5"></i>
+        <span x-show="!sidebarCollapsed">Chiqish</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div x-show="sidebarOpen" 
+       @click="sidebarOpen = false"
+       class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+       x-transition:enter="transition-opacity ease-linear duration-300"
+       x-transition:enter-start="opacity-0"
+       x-transition:enter-end="opacity-100"
+       x-transition:leave="transition-opacity ease-linear duration-300"
+       x-transition:leave-start="opacity-100"
+       x-transition:leave-end="opacity-0"></div>
+
+  <!-- Main Content -->
+  <div class="sidebar-transition" 
+       :class="sidebarCollapsed ? 'content-shift' : 'content-full'"
+       class="md:ml-0 content-mobile">
+    
+    <!-- Top Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm shadow-lg border-b border-white/20">
+      <div class="px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <button @click="sidebarOpen = true" 
+                    class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 md:hidden">
+              <i class="fas fa-bars text-gray-600"></i>
+            </button>
+            <h2 class="text-xl font-bold text-gray-800 ml-4">Dashboard</h2>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="hidden md:flex items-center space-x-2 text-sm text-gray-600">
+              <i class="fas fa-user-circle"></i>
+              <span>Admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="p-4 sm:p-6 lg:p-8">
+      <!-- Header -->
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">AvtoHimoya Dashboard</h2>
+        <p class="text-gray-600">AvtoHimoya arizalari statistikasi va tahlili</p>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Jami arizalar</p>
+              <p class="text-3xl font-bold text-gray-900">{{totalApplications}}</p>
+            </div>
+            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-file-alt text-blue-600 text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <span class="text-sm text-green-600 font-semibold">+12%</span>
+            <span class="text-sm text-gray-500 ml-2">o'tgan oydan</span>
+          </div>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Yangi arizalar</p>
+              <p class="text-3xl font-bold text-gray-900">{{newApplications}}</p>
+            </div>
+            <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-clock text-yellow-600 text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <span class="text-sm text-green-600 font-semibold">+8%</span>
+            <span class="text-sm text-gray-500 ml-2">o'tgan haftadan</span>
+          </div>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Tasdiqlangan</p>
+              <p class="text-3xl font-bold text-gray-900">{{approvedApplications}}</p>
+            </div>
+            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-check-circle text-green-600 text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <span class="text-sm text-green-600 font-semibold">+15%</span>
+            <span class="text-sm text-gray-500 ml-2">o'tgan oydan</span>
+          </div>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Jami daromad</p>
+              <p class="text-3xl font-bold text-gray-900">{{totalRevenue}} so'm</p>
+            </div>
+            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-dollar-sign text-purple-600 text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <span class="text-sm text-green-600 font-semibold">+22%</span>
+            <span class="text-sm text-gray-500 ml-2">o'tgan oydan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Applications Chart -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold text-gray-800">Arizalar statistikasi</h3>
+            <div class="flex space-x-2">
+              <button class="px-3 py-1 bg-primary-100 text-primary-700 rounded-lg text-sm font-semibold">7 kun</button>
+              <button class="px-3 py-1 text-gray-500 rounded-lg text-sm">30 kun</button>
+              <button class="px-3 py-1 text-gray-500 rounded-lg text-sm">90 kun</button>
+            </div>
+          </div>
+          <div class="h-64 flex items-center justify-center">
+            <canvas id="applicationsChart" width="400" height="200"></canvas>
+          </div>
+        </div>
+
+        <!-- Status Distribution -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold text-gray-800">Status taqsimoti</h3>
+            <i class="fas fa-chart-pie text-gray-400"></i>
+          </div>
+          <div class="h-64 flex items-center justify-center">
+            <canvas id="statusChart" width="300" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue Chart -->
+      <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 mb-8">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold text-gray-800">Daromad o'sishi</h3>
+          <div class="flex space-x-2">
+            <button class="px-3 py-1 bg-primary-100 text-primary-700 rounded-lg text-sm font-semibold">Oylik</button>
+            <button class="px-3 py-1 text-gray-500 rounded-lg text-sm">Haftalik</button>
+            <button class="px-3 py-1 text-gray-500 rounded-lg text-sm">Kunlik</button>
+          </div>
+        </div>
+        <div class="h-80">
+          <canvas id="revenueChart" width="800" height="400"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold text-gray-800">So'nggi faoliyat</h3>
+          <a href="/admin/applications" class="text-primary-600 hover:text-primary-800 font-semibold">
+            Barchasini ko'rish <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-check text-green-600"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-semibold text-gray-800">Yangi ariza tasdiqlandi</p>
+              <p class="text-sm text-gray-600">Ariza #12345 muvaffaqiyatli tasdiqlandi</p>
+            </div>
+            <span class="text-sm text-gray-500">2 daqiqa oldin</span>
+          </div>
+          
+          <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-file text-blue-600"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-semibold text-gray-800">Yangi ariza yuborildi</p>
+              <p class="text-sm text-gray-600">Ariza #12346 tekshirish uchun yuborildi</p>
+            </div>
+            <span class="text-sm text-gray-500">15 daqiqa oldin</span>
+          </div>
+          
+          <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-clock text-yellow-600"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-semibold text-gray-800">To'lov kutilmoqda</p>
+              <p class="text-sm text-gray-600">Ariza #12347 uchun to'lov kutilmoqda</p>
+            </div>
+            <span class="text-sm text-gray-500">1 soat oldin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // Applications Chart
+  const applicationsCtx = document.getElementById('applicationsChart').getContext('2d');
+  new Chart(applicationsCtx, {
+    type: 'line',
+    data: {
+      labels: ['Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan', 'Yak'],
+      datasets: [{
+        label: 'Arizalar',
+        data: [12, 19, 3, 5, 2, 3, 8],
+        borderColor: 'rgb(59, 130, 246)',
+        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        tension: 0.4,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+
+  // Status Chart
+  const statusCtx = document.getElementById('statusChart').getContext('2d');
+  new Chart(statusCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Yangi', 'Tekshirilmoqda', 'Tasdiqlangan', 'Rad etilgan'],
+      datasets: [{
+        data: [30, 20, 40, 10],
+        backgroundColor: [
+          'rgb(251, 191, 36)',
+          'rgb(59, 130, 246)',
+          'rgb(34, 197, 94)',
+          'rgb(239, 68, 68)'
+        ]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }
+  });
+
+  // Revenue Chart
+  const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+  new Chart(revenueCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun'],
+      datasets: [{
+        label: 'Daromad (ming so\'m)',
+        data: [1200, 1900, 3000, 5000, 2000, 3000],
+        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+        borderColor: 'rgb(59, 130, 246)',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} - AvtoHimoya Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .sidebar-transition {
+      transition: all 0.3s ease-in-out;
+    }
+    .sidebar-collapsed {
+      width: 4rem;
+    }
+    .sidebar-expanded {
+      width: 16rem;
+    }
+    .content-shift {
+      margin-left: 4rem;
+    }
+    .content-full {
+      margin-left: 16rem;
+    }
+    @media (max-width: 768px) {
+      .sidebar-mobile {
+        transform: translateX(-100%);
+      }
+      .sidebar-mobile.open {
+        transform: translateX(0);
+      }
+      .content-mobile {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+  {{{body}}}
+</body>
+</html>
